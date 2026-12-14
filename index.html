@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SH EMOTE BOT • Control Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0b0812;
+            color: #f3f4f6;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .brand-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+        .card-bg {
+            background: linear-gradient(145deg, #161124 0%, #100c1a 100%);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+        .neon-btn {
+            background: linear-gradient(90deg, #9333ea 0%, #c026d3 100%);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+            transition: all 0.2s ease;
+        }
+        .neon-btn:active {
+            transform: scale(0.97);
+        }
+        .section-bar {
+            border-left: 4px solid #a855f7;
+            padding-left: 10px;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0812; }
+        ::-webkit-scrollbar-thumb { background: #6b21a8; border-radius: 4px; }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <div id="toast" class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 hidden bg-purple-900/95 border border-purple-400 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-2xl backdrop-blur-md">
+        Command Sent!
+    </div>
+
+    <div class="max-w-md mx-auto px-4 pt-5 space-y-5">
+
+        <div class="card-bg rounded-2xl p-5 text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 bg-purple-950/80 border border-purple-500/30 px-3 py-1 rounded-full text-xs text-purple-300 mb-3">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                <span>ভয়েস গাইড • LIVE PANEL</span>
+            </div>
+
+            <div class="flex items-center justify-center gap-4 my-2">
+                <div class="w-16 h-16 rounded-xl bg-gradient-to-tr from-purple-700 to-fuchsia-600 flex items-center justify-center shadow-lg border border-purple-300/30">
+                    <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <div class="text-left">
+                    <h1 class="brand-font text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400 tracking-wider">
+                        SH EMOTE<br>BOT
+                    </h1>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-4">
+                <button onclick="toggleSetupModal()" class="neon-btn py-2.5 px-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    Generate Bot
+                </button>
+                <div class="bg-[#1e182e] border border-purple-500/20 py-2.5 px-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-1.5 text-purple-200">
+                    <svg class="w-4 h-4 text-purple-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
+                    Shuhan
+                </div>
+            </div>
+        </div>
+
+        <div id="setupModal" class="hidden card-bg rounded-2xl p-5 border-purple-500/50 space-y-4">
+            <div class="flex justify-between items-center border-b border-gray-800 pb-2">
+                <h2 class="font-bold text-purple-400 text-sm uppercase tracking-wider">Auto Guest Account Generator</h2>
+                <button onclick="toggleSetupModal()" class="text-gray-400 hover:text-white text-xs">✕ বন্ধ করুন</button>
+            </div>
+            <div class="bg-[#0e0b16] p-3 rounded-xl border border-gray-800 text-xs space-y-1">
+                <div class="flex justify-between"><span class="text-gray-400">Current UID:</span> <span id="guestUidDisplay" class="font-mono text-emerald-400">8568822701</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Region:</span> <span id="guestRegionDisplay" class="text-purple-300">BD</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Account Status:</span> <span class="text-emerald-400">Ready</span></div>
+            </div>
+            <div>
+                <label class="text-xs text-gray-400 block mb-1">Bot Account Name</label>
+                <input type="text" id="botNameInput" value="SH EMOTE BOT" class="w-full bg-[#0e0b16] border border-gray-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-500">
+            </div>
+            <div>
+                <label class="text-xs text-gray-400 block mb-1">Server Region</label>
+                <select id="regionSelect" class="w-full bg-[#0e0b16] border border-gray-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-purple-500">
+                    <option value="BD">Bangladesh (BD)</option>
+                    <option value="IND">India (IND)</option>
+                    <option value="SG">Singapore (SG)</option>
+                </select>
+            </div>
+            <button onclick="generateGuestAccount()" class="w-full neon-btn py-2.5 rounded-xl font-bold text-sm">
+                Generate New Guest Account
+            </button>
+        </div>
+
+        <div class="card-bg rounded-2xl p-5 space-y-4">
+            <div class="section-bar flex items-center justify-between">
+                <h2 class="font-bold text-sm tracking-wider uppercase text-gray-200">BOT STATUS</h2>
+                <span id="statusBadge" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Online
+                </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 items-center bg-[#0e0b16] p-3 rounded-xl border border-gray-800/80">
+                <div>
+                    <p class="text-[11px] text-gray-400">Bot UID</p>
+                    <p id="activeBotUid" class="font-mono text-sm font-bold text-purple-300">8568822701</p>
+                    <p class="text-[11px] text-gray-400 mt-1">Bot Name: <span id="activeBotName" class="text-fuchsia-400 font-semibold">SH_BOT</span></p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <button onclick="controlBot('start')" class="neon-btn py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1">
+                        ▶ START BOT
+                    </button>
+                    <button onclick="controlBot('stop')" class="bg-rose-600 hover:bg-rose-700 py-2 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1 transition">
+                        ■ STOP BOT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-bg rounded-2xl p-5 space-y-3">
+            <div class="section-bar">
+                <h2 class="font-bold text-sm text-gray-100">পাঁচজনের গ্রুপ বানান • FIVE PLAYER GROUP</h2>
+            </div>
+            <p class="text-xs text-gray-400 leading-relaxed">
+                প্লেয়ারের UID দিন, বট ইনভাইট পাঠাবে। প্লেয়ার গ্রুপে ঢোকার ৬০ সেকেন্ড পর বট নিজে থেকে বের হয়ে যাবে।
+            </p>
+            <div>
+                <label class="text-xs text-gray-300 block mb-1">Player UID • প্লেয়ারের ইউআইডি দিন</label>
+                <input type="number" id="fiveGroupUid" placeholder="Enter player UID (যেমন: 245819201)" class="w-full bg-[#0e0b16] border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+            </div>
+            <button onclick="inviteFiveGroup()" class="w-full neon-btn py-3 rounded-xl font-bold text-sm">
+                ইনভাইট পাঠান • INVITE TO 5-PLAYER GROUP
+            </button>
+        </div>
+
+        <div class="card-bg rounded-2xl p-5 space-y-3">
+            <div class="section-bar">
+                <h2 class="font-bold text-sm text-gray-100 uppercase tracking-wider">SQUAD CONTROL</h2>
+            </div>
+            <div>
+                <label class="text-xs text-gray-300 block mb-1">Team Code • টিম কোড দিন</label>
+                <input type="number" id="teamCodeInput" placeholder="Enter team code (যেমন: 4829104)" class="w-full bg-[#0e0b16] border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+            </div>
+            <label class="flex items-center gap-2 text-xs text-purple-200 cursor-pointer select-none">
+                <input type="checkbox" id="autoRejoin" checked class="w-4 h-4 accent-purple-600 rounded">
+                <span>অটো রি-জয়েন • Auto Re-join</span>
+            </label>
+            <div class="grid grid-cols-1 gap-2.5 pt-1">
+                <button onclick="squadAction('join')" class="neon-btn py-2.5 rounded-xl font-bold text-sm">
+                    JOIN SQUAD • জয়েন করুন
+                </button>
+                <button onclick="squadAction('leave')" class="bg-rose-600 hover:bg-rose-700 py-2.5 rounded-xl font-bold text-sm transition">
+                    LEAVE SQUAD • বেরিয়ে যান
+                </button>
+            </div>
+        </div>
+
+        <div class="card-bg rounded-2xl p-5 space-y-3">
+            <div class="section-bar">
+                <h2 class="font-bold text-sm text-gray-100 uppercase tracking-wider">TARGET MANAGEMENT</h2>
+            </div>
+            <p class="text-xs text-gray-400">— ১মটি আপনার নিজের, বাকিগুলো বন্ধুদের (সর্বোচ্চ ৫ জন)</p>
+            <div class="space-y-2.5" id="targetInputs">
+                <input type="number" oninput="updateStats()" class="target-uid w-full bg-[#0e0b16] border border-purple-500/40 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-400" placeholder="Main UID • আপনার ইউআইডি দিন">
+                <input type="number" oninput="updateStats()" class="target-uid w-full bg-[#0e0b16] border border-gray-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500" placeholder="Target UID 1 • বন্ধুর ইউআইডি দিন">
+                <input type="number" oninput="updateStats()" class="target-uid w-full bg-[#0e0b16] border border-gray-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500" placeholder="Target UID 2 • বন্ধুর ইউআইডি দিন">
+                <input type="number" oninput="updateStats()" class="target-uid w-full bg-[#0e0b16] border border-gray-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500" placeholder="Target UID 3 • বন্ধুর ইউআইডি দিন">
+                <input type="number" oninput="updateStats()" class="target-uid w-full bg-[#0e0b16] border border-gray-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500" placeholder="Target UID 4 • বন্ধুর ইউআইডি দিন">
+            </div>
+        </div>
+
+        <div class="card-bg rounded-2xl p-5 space-y-4">
+            <div class="section-bar">
+                <h2 class="font-bold text-sm text-gray-100 uppercase tracking-wider">EMOTE BOT AREA</h2>
+            </div>
+            <p class="text-xs text-gray-400">১. Emote বেছে নিন ২. ক্লিক করলেই সিলেক্ট করা সব প্লেয়ারের কাছে ইমোট চলে যাবে</p>
+
+            <div class="flex flex-wrap gap-1.5" id="categoryContainer">
+                <button onclick="filterCategory('ALL', this)" class="cat-btn bg-purple-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">ALL EMOTES</button>
+                <button onclick="filterCategory('EVO', this)" class="cat-btn bg-[#1e182e] text-gray-300 text-xs font-semibold px-3 py-1.5 rounded-lg">EVO MAX</button>
+                <button onclick="filterCategory('OB55', this)" class="cat-btn bg-[#1e182e] text-gray-300 text-xs font-semibold px-3 py-1.5 rounded-lg">OB55</button>
+                <button onclick="filterCategory('OB54', this)" class="cat-btn bg-[#1e182e] text-gray-300 text-xs font-semibold px-3 py-1.5 rounded-lg">OB54</button>
+                <button onclick="filterCategory('CLASSIC', this)" class="cat-btn bg-[#1e182e] text-gray-300 text-xs font-semibold px-3 py-1.5 rounded-lg">CLASSIC</button>
+                <button onclick="filterCategory('POPULAR', this)" class="cat-btn bg-[#1e182e] text-gray-300 text-xs font-semibold px-3 py-1.5 rounded-lg">POPULAR</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+                <button onclick="sendRandomEmote()" class="neon-btn px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                    RANDOM • র‍্যান্ডম ইমোট
+                </button>
+                <span id="emoteCountText" class="text-xs text-gray-400">12 emotes</span>
+            </div>
+
+            <div>
+                <input type="text" id="emoteSearch" onkeyup="renderEmotes()" placeholder="Search emotes by name or ID..." class="w-full bg-[#0e0b16] border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+            </div>
+
+            <div id="emoteGrid" class="grid grid-cols-3 gap-2.5 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="card-bg rounded-2xl p-5 space-y-3">
+            <div class="section-bar">
+                <h2 class="font-bold text-sm text-gray-100 uppercase tracking-wider">SPAM INVITE & QUICK ACTIONS</h2>
+            </div>
+            <p class="text-xs text-gray-400">আনলিমিটেড ইনভাইট দিন আপনার বন্ধু বা টার্গেট আইডিতে</p>
+            <input type="number" id="spamTargetUid" placeholder="Enter Target UID • ইউআইডি দিন" class="w-full bg-[#0e0b16] border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-purple-500">
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="sendQuickInvite()" class="neon-btn py-2.5 rounded-xl font-bold text-xs">
+                    QUICK INVITE
+                </button>
+                <button onclick="toggleSpamInvite()" id="spamBtn" class="bg-fuchsia-700 hover:bg-fuchsia-600 py-2.5 rounded-xl font-bold text-xs transition">
+                    START SPAM (10x)
+                </button>
+            </div>
+        </div>
+
+        <div class="card-bg rounded-2xl p-5 space-y-2.5">
+            <div class="section-bar mb-2">
+                <h2 class="font-bold text-sm text-gray-100 uppercase tracking-wider">STATISTICS</h2>
+            </div>
+            <div class="flex justify-between text-xs py-1.5 border-b border-gray-800">
+                <span class="text-gray-400">Total Targets:</span>
+                <span class="font-bold text-purple-400">5</span>
+            </div>
+            <div class="flex justify-between text-xs py-1.5 border-b border-gray-800">
+                <span class="text-gray-400">UIDs Filled:</span>
+                <span id="statUidsFilled" class="font-bold text-emerald-400">0</span>
+            </div>
+            <div class="flex justify-between text-xs py-1.5">
+                <span class="text-gray-400">Selected Emote:</span>
+                <span id="statSelectedEmote" class="font-bold text-fuchsia-400">None</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const API_BASE_URL = "/api";
+
+        const EMOTES_DB = [
+            { id: "909000063", name: "AK47 MAX", category: "EVO" },
+            { id: "909000068", name: "SCAR MAX", category: "EVO" },
+            { id: "909000075", name: "MP40 MAX", category: "EVO" },
+            { id: "909000081", name: "M1014 MAX", category: "EVO" },
+            { id: "909000085", name: "XM8 MAX", category: "EVO" },
+            { id: "909000090", name: "FAMAS MAX", category: "EVO" },
+            { id: "909033001", name: "LOL EMOTE", category: "CLASSIC" },
+            { id: "909033002", name: "THRONE", category: "POPULAR" },
+            { id: "909033005", name: "PIRATE FLAG", category: "POPULAR" },
+            { id: "909045001", name: "OB55 BOOYAH", category: "OB55" },
+            { id: "909045002", name: "DRAGON SUMMON", category: "OB55" },
+            { id: "909044010", name: "CYBER DANCE", category: "OB54" }
+        ];
+
+        let currentCategory = "ALL";
+        let botRunning = true;
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.innerText = msg;
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 2500);
+        }
+
+        function toggleSetupModal() {
+            document.getElementById("setupModal").classList.toggle("hidden");
+        }
+
+        function getTargetUIDs() {
+            const inputs = document.querySelectorAll(".target-uid");
+            const uids = [];
+            inputs.forEach(input => {
+                if (input.value.trim() !== "") uids.push(input.value.trim());
+            });
+            return uids;
+        }
+
+        function updateStats() {
+            const uids = getTargetUIDs();
+            document.getElementById("statUidsFilled").innerText = uids.length;
+        }
+
+        async function sendBotCommand(endpoint, payload) {
+            try {
+                const res = await fetch(`${API_BASE_URL}${endpoint}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                showToast(data.message || "Success!");
+                return data;
+            } catch (err) {
+                console.log("Payload ready for server:", endpoint, payload);
+                showToast(`Command Queued: ${endpoint.replace('/', '')}`);
+            }
+        }
+
+        async function generateGuestAccount() {
+            const name = document.getElementById("botNameInput").value;
+            const region = document.getElementById("regionSelect").value;
+            showToast("Generating Guest Account...");
+            const data = await sendBotCommand("/generate-guest", { name, region });
+            if (data && data.uid) {
+                document.getElementById("guestUidDisplay").innerText = data.uid;
+                document.getElementById("activeBotUid").innerText = data.uid;
+                document.getElementById("activeBotName").innerText = name;
+            }
+        }
+
+        function controlBot(action) {
+            botRunning = (action === "start");
+            const badge = document.getElementById("statusBadge");
+            if (botRunning) {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Online`;
+                badge.className = "inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2.5 py-0.5 rounded-full";
+            } else {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> Offline`;
+                badge.className = "inline-flex items-center gap-1.5 text-xs font-bold text-rose-400 bg-rose-950/60 border border-rose-500/30 px-2.5 py-0.5 rounded-full";
+            }
+            sendBotCommand("/bot-control", { action });
+        }
+
+        function inviteFiveGroup() {
+            const uid = document.getElementById("fiveGroupUid").value.trim();
+            if (!uid) return showToast("আগে প্লেয়ারের UID দিন!");
+            sendBotCommand("/invite-5-group", { playerUid: uid });
+        }
+
+        function squadAction(type) {
+            const teamCode = document.getElementById("teamCodeInput").value.trim();
+            const autoRejoin = document.getElementById("autoRejoin").checked;
+            if (type === "join" && !teamCode) return showToast("টিম কোড দিন!");
+            sendBotCommand("/squad", { type, teamCode, autoRejoin });
+        }
+
+        function triggerEmote(emote) {
+            const targets = getTargetUIDs();
+            if (targets.length === 0) {
+                return showToast("কমপক্ষে ১টি Target UID দিন!");
+            }
+            document.getElementById("statSelectedEmote").innerText = `${emote.name} (${emote.id})`;
+            sendBotCommand("/send-emote", {
+                emoteId: emote.id,
+                emoteName: emote.name,
+                targets: targets
+            });
+        }
+
+        function sendRandomEmote() {
+            const randomEmote = EMOTES_DB[Math.floor(Math.random() * EMOTES_DB.length)];
+            triggerEmote(randomEmote);
+        }
+
+        function sendQuickInvite() {
+            const uid = document.getElementById("spamTargetUid").value.trim();
+            if (!uid) return showToast("Target UID দিন!");
+            sendBotCommand("/quick-invite", { targetUid: uid });
+        }
+
+        function toggleSpamInvite() {
+            const uid = document.getElementById("spamTargetUid").value.trim();
+            if (!uid) return showToast("Target UID দিন!");
+            sendBotCommand("/spam-invite", { targetUid: uid, count: 10 });
+        }
+
+        function filterCategory(cat, btnElement) {
+            currentCategory = cat;
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                btn.classList.remove("bg-purple-600", "text-white");
+                btn.classList.add("bg-[#1e182e]", "text-gray-300");
+            });
+            btnElement.classList.remove("bg-[#1e182e]", "text-gray-300");
+            btnElement.classList.add("bg-purple-600", "text-white");
+            renderEmotes();
+        }
+
+        function renderEmotes() {
+            const search = document.getElementById("emoteSearch").value.toLowerCase();
+            const grid = document.getElementById("emoteGrid");
+            grid.innerHTML = "";
+
+            const filtered = EMOTES_DB.filter(e => {
+                const matchCat = (currentCategory === "ALL" || e.category === currentCategory);
+                const matchSearch = e.name.toLowerCase().includes(search) || e.id.includes(search);
+                return matchCat && matchSearch;
+            });
+
+            document.getElementById("emoteCountText").innerText = `${filtered.length} emotes`;
+
+            filtered.forEach(emote => {
+                const card = document.createElement("button");
+                card.onclick = () => triggerEmote(emote);
+                card.className = "bg-[#1a1429] hover:bg-purple-900/40 border border-purple-500/20 hover:border-purple-400 rounded-xl p-2.5 flex flex-col items-center text-center transition active:scale-95";
+                card.innerHTML = `
+                    <div class="w-12 h-12 rounded-lg bg-gradient-to-b from-amber-500/20 to-purple-900/30 border border-amber-400/30 flex items-center justify-center mb-2">
+                        <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-[11px] font-bold text-gray-100 leading-tight line-clamp-1">${emote.name}</span>
+                    <span class="text-[9px] font-mono text-purple-400 mt-0.5">ID: ${emote.id}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        renderEmotes();
+    </script>
+</body>
+</html>
